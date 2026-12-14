@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周天艺生日邀请函</title>
+<meta name="claude:search" content="An underground street-wall birthday invitation you scroll sideways along. A slanted, looping graffiti handstyle tag is sprayed stroke by stroke with real overspray and drips, beside stencilled dates, a wheatpasted xerox flyer and a HELLO my name is sticker; viewers can spray the wall too. A hand-sprayed 来 button leads to a 360° sprayed street panorama: turn the phone, or swipe if there is no gyroscope, until the venue sits in the sights, then a 3D sprayed map rises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Space+Mono:wght@700&family=Zhi+Mang+Xing&family=Long+Cang&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#cfcac0;--ink:#0d0d0d;--red:#d61f1f;--paper:#efece4;--dim:#5e5a53}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{color:var(--ink);font:19px/1.45 "Long Cang","Kaiti SC",STKaiti,cursive;overflow:hidden;background:var(--wall)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .43 0 0 0 0 .4 0 0 0 -1.1 .75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,a{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dymo{display:inline-block;background:#111;color:#f1eee6;font:700 13px/1.2 "Space Mono","Long Cang",monospace;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px 4px;border-radius:2px;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #000,0 3px 4px #0006;text-shadow:0 -1px 0 #000,0 1px 0 #ffffff24}
+button.dymo{border:0;min-height:44px;cursor:pointer}
+button.dymo:focus-visible,.sw:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* the long wall */
+#p1{position:fixed;inset:0;overflow:hidden}
+#p1::-webkit-scrollbar{display:none}
+.wall{position:relative;height:100%;--u:8px;background:#6e3a2e!important;
+background:
+ radial-gradient(ellipse 30% 40% at 12% 80%,#a89f8f55,#0000),radial-gradient(ellipse 20% 30% at 55% 10%,#9d968a44,#0000),
+ radial-gradient(ellipse 25% 50% at 82% 70%,#b3ab9c55,#0000),linear-gradient(#0000 92%,#8f887b66),var(--wall)}
+.bricks{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ink,.tag{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ink{z-index:2}.tag{z-index:8;touch-action:none}
+.spraying .tag{pointer-events:auto;cursor:crosshair}
+.buff{position:absolute;z-index:0;pointer-events:none}
+.at{position:absolute;z-index:4}
+.slot{position:absolute;z-index:3;pointer-events:none}
+</style>
+
+<main id="p1"><div class="wall" id="wall">
+ <canvas class="bricks" id="bricks"></canvas>
+ <canvas class="ink" id="ink1"></canvas>
+ <h1 class="sr">周天艺生日派对邀请</h1>
+ <span class="dymo at" id="d1" style="rotate:-3deg">周天艺 · 生日派对</span>
+ <span class="dymo at" id="d2" style="rotate:4deg">Nº001 / SE5</span>
+ <div class="slot" id="s-tag" style="left:calc(var(--u)*3);top:calc(var(--uy)*14);width:calc(var(--u)*86);height:calc(var(--uy)*50)"></div>
+ <div class="slot" id="s-bday" style="left:calc(var(--u)*10);top:calc(var(--uy)*64);width:calc(var(--u)*52);height:calc(var(--uy)*12)"></div>
+ <div class="slot" id="s-hint" style="left:calc(var(--u)*64);top:calc(var(--uy)*66);width:calc(var(--u)*20);height:calc(var(--uy)*8)"></div>
+ <div class="slot" id="s-date" style="left:calc(var(--u)*92);top:calc(var(--uy)*7);width:calc(var(--u)*54);height:calc(var(--uy)*38)"></div>
+
+<style>
+/* wheatpasted xerox flyer */
+.flyer{rotate:-2.5deg;background:var(--paper);padding:calc(var(--u)*1.6);box-shadow:0 2px 0 #fff8 inset,0 3px 6px #0004;
+ background-image:radial-gradient(#0000 55%,#00000014),repeating-linear-gradient(0deg,#0000 0 2px,#0000000a 2px 3px);
+ clip-path:polygon(0 2%,8% 0,30% 1%,55% 0,80% 2%,100% 0,99% 40%,100% 75%,98% 100%,60% 98%,35% 100%,10% 97%,0 100%,1% 60%);font-size:max(12px,calc(var(--u)*1.55))}
+.flyer h2{font-size:max(17px,calc(var(--u)*3.6))!important}
+.flyer h2{margin:0;font:400 calc(var(--u)*3.6)/.95 "Saira Stencil One",Impact,sans-serif;letter-spacing:.01em}
+.flyer p{margin:calc(var(--u)*.8) 0 0;line-height:1.4}
+.flyer .ht{height:calc(var(--u)*7);margin-top:calc(var(--uy)*1);background:radial-gradient(circle,#111 38%,#0000 42%) 0 0/6px 6px;-webkit-mask:linear-gradient(100deg,#000 20%,#0000 90%);mask:linear-gradient(100deg,#000 20%,#0000 90%)}
+.flyer small{display:block;margin-top:calc(var(--uy)*.8);color:var(--dim);font-size:max(12px,calc(var(--u)*1.3))}
+/* HELLO my name is */
+.hello{rotate:7deg;background:#e8231f;border-radius:8px;padding:calc(var(--hw,90px)*.06) 0 calc(var(--hw,90px)*.07);text-align:center;color:#fff;box-shadow:0 3px 6px #0005;font:900 calc(var(--hw,90px)*.16)/1 system-ui,sans-serif}
+.hello small{display:block;font:500 max(9px,calc(var(--hw,90px)*.075))/1.3 system-ui,sans-serif;letter-spacing:.05em}
+.hello div{background:#fff;margin-top:calc(var(--hw,90px)*.05);height:calc(var(--hw,90px)*.46);display:grid;place-items:center;color:#111;font:400 calc(var(--hw,90px)*.3)/1 "Zhi Mang Xing","Long Cang",cursive;rotate:-4deg}
+.tape{position:absolute;width:calc(var(--u)*8);height:calc(var(--u)*2.6);background:#e9e4d1c4;box-shadow:0 1px 2px #0002}
+</style>
+ <div class="at flyer" id="flyer">
+  <span class="tape" style="left:42%;top:calc(var(--u)*-1.2);rotate:-5deg"></span>
+  <h2>CAMBERWELL COLLEGE OF ARTS</h2>
+  <p>45–65 Peckham Road, London SE5 8UF<br>South London Gallery 隔壁</p>
+  <div class="ht"></div>
+  <p>穿得吵一点。带个能响的东西来。</p>
+  <small>日期和时间是示例</small>
+ </div>
+ <div class="at hello" id="hello">HELLO<small>my name is</small><div>天艺</div></div>
+
+ <div class="slot" id="s-arrow" style="left:calc(var(--u)*128);top:calc(var(--uy)*44);width:calc(var(--u)*16);height:calc(var(--uy)*12)"></div>
+ <button class="at" id="come" aria-label="来！去找派对" style="left:calc(var(--u)*140);top:calc(var(--uy)*44);width:calc(var(--u)*38);height:calc(var(--u)*38);border:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent"></button>
+ <span class="dymo at" id="d3" style="rotate:-4deg">点了别反悔</span>
+ <canvas class="tag" id="tag"></canvas>
+</div></main>
+
+<style>
+.tools{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.tools>*{pointer-events:auto}
+.sw{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 -6px 8px #0005,0 2px 4px #0007;padding:0}
+.sw[aria-pressed=true]{outline:3px solid #111;outline-offset:3px}
+#sp[aria-pressed=true]{background:var(--red);color:#111;text-shadow:none}
+.swipe{margin-left:auto;rotate:2deg;transition:opacity .4s}
+</style>
+<div class="tools" id="tools">
+ <button id="sp" class="dymo" aria-pressed="false">自己喷</button>
+ <button class="sw" style="background:#0d0d0d" data-c="#0d0d0d" aria-label="黑" aria-pressed="true"></button>
+ <button class="sw" style="background:#d61f1f" data-c="#d61f1f" aria-label="红"></button>
+ <button class="sw" style="background:#f4f2ec" data-c="#f4f2ec" aria-label="白"></button>
+ <button id="wipe" class="dymo">擦掉</button>
+</div>
+
+<style>
+/* page 2 */
+#p2{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--wall)}
+#p2 .in{position:relative;max-width:720px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;min-height:100%}
+#ink2{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#p2 .bar{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center}
+#s-t2{position:relative;z-index:1;width:100%;aspect-ratio:3.2/1;margin-top:8px}
+.st{position:relative;z-index:3;align-self:center;text-align:center;rotate:-1deg;max-width:94%;margin:4px 0 0;background:var(--paper);padding:7px 12px;box-shadow:0 3px 6px #0004;font-size:15px}
+.st b{background:var(--red);color:#fff;padding:0 4px}
+.view{position:relative;z-index:3;margin:16px -14px 0;height:clamp(220px,44vh,380px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.view:active{cursor:grabbing}
+#pano{position:absolute;inset:0;width:100%;height:100%}
+.aim{position:absolute;left:50%;top:8%;bottom:8%;width:min(30vw,140px);translate:-50% 0;pointer-events:none;
+ background:linear-gradient(#111,#111) 0 0/18px 4px no-repeat,linear-gradient(#111,#111) 0 0/4px 18px no-repeat,linear-gradient(#111,#111) 100% 0/18px 4px no-repeat,linear-gradient(#111,#111) 100% 0/4px 18px no-repeat,
+ linear-gradient(#111,#111) 0 100%/18px 4px no-repeat,linear-gradient(#111,#111) 0 100%/4px 18px no-repeat,linear-gradient(#111,#111) 100% 100%/18px 4px no-repeat,linear-gradient(#111,#111) 100% 100%/4px 18px no-repeat}
+.aim.hot{background-color:#d61f1f22}
+.hdg{position:absolute;left:50%;bottom:6px;translate:-50% 0;z-index:2}
+.mode{position:relative;z-index:3;align-self:center;margin-top:12px;rotate:1.5deg}
+.skip{position:relative;z-index:3;align-self:center;margin-top:10px;background:none;border:0;color:var(--dim);text-decoration:underline;min-height:44px;cursor:pointer;font-size:14px}
+</style>
+<section id="p2" hidden><div class="in" id="p2in">
+ <canvas id="ink2"></canvas>
+ <div class="bar"><button id="back" class="dymo" style="rotate:-2deg">← 回墙上</button><span class="dymo" style="rotate:2deg">STEP 2 · 找派对</span></div>
+ <h2 class="sr" id="t2-sr">转身找</h2>
+ <div id="s-t2"></div>
+ <p class="st" id="status" aria-live="polite">正在叫醒陀螺仪…</p>
+ <div class="view" id="view"><canvas id="pano"></canvas><div class="aim" id="aim"></div><span class="dymo hdg" id="hdg">0° N</span></div>
+ <span class="dymo mode" id="mode">左右滑动屏幕 = 转身</span>
+ <button class="skip" id="skip">不找了，直接看地点</button>
+
+<style>
+#mapwrap{position:relative;z-index:3;margin-top:10px}
+.scene{height:clamp(300px,82vw,460px);perspective:900px;perspective-origin:50% 0;display:grid;place-items:center;overflow:hidden}
+.tilt{width:min(88vw,430px);aspect-ratio:1;transform:rotateX(56deg) translateY(-6%);transform-style:preserve-3d}
+.spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
+#map{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+@property --h{syntax:"<length>";inherits:true;initial-value:0px}
+.bld{position:absolute;left:65.5%;top:53%;width:12%;height:8%;transform-style:preserve-3d;--h:0px;transition:--h 1.2s cubic-bezier(.3,1.5,.5,1) .3s}
+#mapwrap.up .bld{--h:min(15vw,62px)}
+.bld i{position:absolute;display:block;background:repeating-linear-gradient(90deg,#8e1212 0 5px,#d61f1f 5px 11px);border:1px solid #000}
+.bld .t{inset:0;transform:translateZ(var(--h));background:var(--red);display:grid;place-items:center;font:700 9px/1 "Space Mono",monospace;color:#111;font-style:normal}
+.bld .f{left:0;top:100%;width:100%;height:var(--h);transform-origin:top;transform:rotateX(90deg)}
+.bld .b{left:0;bottom:100%;width:100%;height:var(--h);transform-origin:bottom;transform:rotateX(-90deg)}
+.bld .l{right:100%;top:0;width:var(--h);height:100%;transform-origin:right;transform:rotateY(90deg)}
+.bld .r{left:100%;top:0;width:var(--h);height:100%;transform-origin:left;transform:rotateY(-90deg)}
+.pin{position:absolute;left:50%;bottom:50%;width:150px;margin-left:-75px;transform-origin:50% 100%;transform:translateZ(var(--h)) rotateX(-90deg) rotateY(var(--face,0deg));display:grid;justify-items:center;opacity:0;transition:opacity .4s 1.2s}
+#mapwrap.up .pin{opacity:1}
+.pin span{font-size:12px;text-align:center}
+.pin::after{content:"";width:3px;height:34px;background:#111}
+.card{display:grid;gap:16px;justify-items:center;text-align:center;margin-top:6px}
+.card .st{font-size:16px}
+.card .st strong{display:block;font:400 20px/1.1 "Saira Stencil One",Impact,sans-serif}
+.go2{min-height:54px;padding:0 22px;background:var(--red);color:#111;font:700 17px "Space Mono",monospace;text-decoration:none;display:inline-flex;align-items:center;rotate:-2deg;box-shadow:0 4px 0 #111}
+.go2:focus-visible{outline:3px dashed #111;outline-offset:4px}
+</style>
+ <div id="mapwrap" hidden>
+  <div class="scene"><div class="tilt"><div class="spin" id="spin">
+   <canvas id="map"></canvas>
+   <div class="bld"><i class="f"></i><i class="b"></i><i class="l"></i><i class="r"></i><i class="t">CCA</i><div class="pin" id="pin"><span class="dymo">派对在这<br>CAMBERWELL<br>COLLEGE OF ARTS</span></div></div>
+  </div></div></div>
+  <div class="card">
+   <span class="dymo" style="rotate:1deg">手绘示意 · 不按比例</span>
+   <p class="st"><strong>CAMBERWELL COLLEGE OF ARTS</strong>45–65 Peckham Road, London SE5 8UF<br><span id="dist"></span></p>
+   <a class="go2" href="https://www.google.com/maps/search/?api=1&query=Camberwell+College+of+Arts+45-65+Peckham+Road+London+SE5+8UF" target="_blank" rel="noopener">在 Google 地图打开 →</a>
+  </div>
+ </div>
+</div></section>
+
+<canvas id="wipec" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a);
+const C={red:'#d61f1f',ink:'#0d0d0d',white:'#f3efe6'};
+const INFO={day:'SAT',date:'12.XX',time:'20:00 — LATE'};
+const TARGET={lat:51.4740,lon:-0.0812};
+
+/* ================= spray engine ================= */
+function fit(cv,maxDpr=2){const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,maxDpr);cv.width=Math.max(1,Math.round(b.width*d));cv.height=Math.max(1,Math.round(b.height*d));const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return x}
+function clear(cv){const x=cv.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.restore()}
+function gauss(){let u=0;while(!u)u=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*Math.random())}
+function emit(x,cx,cy,r,n,col,mask,op=1){
+  x.fillStyle=col;
+  for(let i=0;i<n;i++){
+    const wide=Math.random()<.1,s=wide?r*.9:r*.34;
+    const px=cx+gauss()*s,py=cy+gauss()*s;
+    let a=(wide?R(.03,.08):R(.12,.34))*op;
+    if(mask&&!mask.at(px,py)){if(Math.random()>.12)continue;a*=.12}
+    x.globalAlpha=a;const z=wide?R(.4,1.1):R(.5,1.6);x.fillRect(px,py,z,z);
+  }
+  x.globalAlpha=1;
+}
+const drips=[];
+function drip(x,cx,cy,w,col,len){drips.push({x,cx,cy,w:w*R(.6,1),col,len:(len||R(14,60))*R(.5,1),l:0,v:R(1,2.2)})}
+function stepDrips(all){
+  do{
+    for(const d of drips){
+      const s=Math.min(d.v,d.len-d.l);d.v=Math.max(.35,d.v*.985);d.cx+=R(-.12,.12);
+      d.x.globalAlpha=.92;d.x.fillStyle=d.col;d.x.fillRect(d.cx-d.w/2,d.cy+d.l,d.w,s+.6);d.l+=s;
+      if(d.l>=d.len){d.x.beginPath();d.x.ellipse(d.cx,d.cy+d.l,d.w*.85,d.w*1.1,0,0,6.283);d.x.fill();d.done=1}
+      d.x.globalAlpha=1;
+    }
+    for(let i=drips.length;i--;)if(drips[i].done)drips.splice(i,1);
+  }while(all&&drips.length);
+}
+function path(pts,jit){
+  const p=pts.map(([a,b])=>[a+R(-jit,jit),b+R(-jit,jit)]);
+  if(p.length<2)return p;
+  const out=[],P=i=>p[Math.max(0,Math.min(p.length-1,i))];
+  for(let i=0;i<p.length-1;i++){
+    const p0=P(i-1),p1=P(i),p2=P(i+1),p3=P(i+2),n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])));
+    for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;
+      out.push([.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+                .5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)])}
+  }
+  out.push(p[p.length-1]);return out;
+}
+let queue=[],busy=false,lastT=0;
+function kick(){if(!busy){busy=true;lastT=performance.now();requestAnimationFrame(loop)}}
+/* hand speed: slow start, fast middle; tags flick out thin at the end */
+function prof(j,f){return j.flick?(.45+.55*Math.min(1,f/.1)):(.38+.62*Math.min(1,f/.14,(1-f)/.14))}
+function runStep(j,i){
+  const n=j.pts.length,f=i/n,mul=prof(j,f);
+  let rr=j.r*(.9+.2*Math.sin(i*.04+j.seed));
+  if(j.flick)rr*=.3+.7*Math.min(1,(1-f)/.22)**.7;
+  const amt=Math.max(6,Math.round(rr*rr*(j.flow||.55)/Math.sqrt(mul)));
+  const[px,py]=j.pts[i];
+  emit(j.x,px,py,rr,amt,j.col,j.mask,j.op);
+  const ok=!j.mask||j.mask.at(px,py+rr*.3);
+  if(i===0){emit(j.x,px,py,rr*1.05,amt*4,j.col,j.mask,j.op);if(ok&&Math.random()<(j.drip??.35))drip(j.x,px+R(-rr*.3,rr*.3),py+rr*.25,R(1,Math.max(1.4,rr*.22)),j.col,R(rr*1.5,rr*7))}
+  else if(i===n-1&&!j.flick){emit(j.x,px,py,rr,amt*2,j.col,j.mask,j.op);if(ok&&Math.random()<(j.drip??.35))drip(j.x,px,py+rr*.25,R(1,Math.max(1.4,rr*.2)),j.col,R(rr*1.5,rr*6))}
+  else if(ok&&mul<.7&&Math.random()<(j.drip??.35)*.012)drip(j.x,px,py+rr*.25,R(1,Math.max(1.4,rr*.18)),j.col);
+}
+function loop(t){
+  const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  while(queue.length){
+    const j=queue[0];
+    if(j.instant||reduce){for(;j.i<j.pts.length;j.i++)runStep(j,j.i)}
+    else{
+      let budget=j.speed*dt;
+      while(budget>0&&j.i<j.pts.length){runStep(j,j.i);budget-=1/prof(j,j.i/j.pts.length);j.i++}
+      if(j.i<j.pts.length)break;
+    }
+    queue.shift();j.done&&j.done();
+    if(!queue.length||!(queue[0].instant||reduce))break;
+  }
+  stepDrips(reduce);
+  if(queue.length||drips.length)requestAnimationFrame(loop);else busy=false;
+}
+function hand(x,pts,o){if(pts.length<2)return;const j={x,pts:path(pts,o.jit||0),r:o.r,col:o.col,speed:o.speed||900,drip:o.drip,flow:o.flow,instant:o.instant,mask:o.mask,op:o.op,tag:o.tag,flick:o.flick,done:o.done,i:0,seed:R(0,99)};
+  if(o.instant&&o.sync){for(;j.i<j.pts.length;j.i++)runStep(j,j.i);j.done&&j.done();kick();return}
+  queue.push(j);kick()}
+function rel(cv,el){const a=cv.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height}}
+
+/* stencil: text mask, then zig-zag passes of the can over it */
+function stencilMask(lines,w,h){
+  if(w<2||h<2)return{at:()=>false,ox:0,oy:0};
+  const o=document.createElement('canvas');o.width=Math.ceil(w);o.height=Math.ceil(h);const g=o.getContext('2d');
+  g.fillStyle='#000';g.textBaseline='middle';
+  for(const L of lines){
+    g.save();g.translate(L.x,L.y);g.rotate(L.rot||0);
+    let fs=L.size;g.font=L.font.replace('#',fs+'px');const mw=g.measureText(L.text).width;if(mw>L.max){fs*=L.max/mw;g.font=L.font.replace('#',fs+'px')}
+    g.textAlign=L.align||'left';g.fillText(L.text,0,0);
+    if(L.bridge){g.globalCompositeOperation='destination-out';g.fillRect(-9999,-fs*.03,19999,Math.max(2,fs*.06));g.globalCompositeOperation='source-over'}
+    g.restore();
+  }
+  const d=g.getImageData(0,0,o.width,o.height).data,W=o.width,H=o.height;
+  return{at(px,py){const X=px-this.ox|0,Y=py-this.oy|0;return X>=0&&Y>=0&&X<W&&Y<H&&d[(Y*W+X)*4+3]>110},ox:0,oy:0};
+}
+function sweep(x,box,mask,o){
+  mask.ox=box.x;mask.oy=box.y;
+  const rows=[],gap=o.r*1.05;
+  for(let y=box.y+gap*.5,k=0;y<box.y+box.h;y+=gap,k++){const a=[box.x-o.r,y+R(-2,2)],b=[box.x+box.w+o.r,y+R(-2,2)];rows.push(...(k%2?[b,a]:[a,b]))}
+  hand(x,rows,{...o,mask,drip:o.drip??.06,jit:0});
+}
+
+/* ================= the tag: TIANYI handstyle (600×330 box, slanted) ================= */
+const TAG=[
+ {p:[[14,104],[40,80],[90,66],[150,60],[205,66],[232,76]],r:1,flick:1},                 // T bar
+ {p:[[104,70],[106,140],[100,214],[88,258],[70,268],[52,258]],r:1.05},                   // T stem + kick
+ {p:[[164,112],[162,178],[152,250]],r:1,flick:1},                                       // I
+ {p:[[170,262],[200,160],[236,42],[260,150],[286,258]],r:1.05,flick:1},                 // A
+ {p:[[140,184],[226,170],[300,146],[334,112],[320,88],[296,104],[300,128]],r:.85,flick:1}, // A bar looping into N
+ {p:[[302,260],[306,164],[314,82],[344,170],[372,250],[384,150],[392,56],[414,22],[446,30]],r:1,flick:1}, // N + top curl
+ {p:[[420,92],[444,140],[462,172]],r:1},                                                  // Y arm
+ {p:[[502,78],[478,158],[456,232],[432,296],[384,322],[262,316],[136,304],[56,288],[26,270]],r:1.08,flick:1}, // Y + underline swoosh
+ {p:[[532,112],[524,186],[516,252],[532,264]],r:1,flick:1},                             // I
+ {p:[[538,78],[544,86]],r:.9},                                                            // dot
+ {p:[[566,34],[600,74]],r:.6,flick:1},{p:[[600,34],[566,74]],r:.6,flick:1},{p:[[583,24],[583,84]],r:.6,flick:1} // star
+];
+function tagPts(box,slant){
+  const k=box.w/620,oy=box.y+Math.max(0,(box.h-330*k)/2);
+  return TAG.map(s=>({...s,p:s.p.map(([u,v])=>[box.x+(u+(300-v)*slant)*k*.86+box.w*.02,oy+v*k])}));
+}
+
+/* ================= page 1: the wall ================= */
+const p1=$('#p1'),wall=$('#wall'),ink1=$('#ink1'),tag=$('#tag');
+let U=8,painted=new Set();
+function layoutWall(){
+  const vw=innerWidth,vh=innerHeight;
+  U=Math.min(vw,vh)/100*(vw<vh?1:.75);
+  wall.style.setProperty('--u',U+'px');wall.style.setProperty('--uy',U+'px');wall.style.width='100%';
+  const tall=vw/vh<.95;
+  const L=tall?{
+    d1:[4,3],d2:[66,3.5],'s-tag':[1,8,98,27],'s-bday':[5,35,62,6.5],'s-date':[4,43.5,54,19],
+    hello:[67,44.5,26],flyer:[3,65,50],'s-arrow':[40,64,16,8],come:[54,61,0,0,Math.min(vw*.42,vh*.25)],d3:[60,87]
+  }:{
+    d1:[3,4],d2:[42,4],'s-tag':[2,9,52,52],'s-bday':[8,63,36,9],'s-date':[58,7,36,34],
+    flyer:[57,48,19],hello:[46,70,11],'s-arrow':[71,46,8,12],come:[79,42,0,0,Math.min(vw*.18,vh*.32)],d3:[84,80]
+  };
+  for(const[id,v]of Object.entries(L)){const el=document.getElementById(id);if(!el)continue;
+    el.style.left=v[0]+'%';el.style.top=v[1]+'%';
+    if(id==='hello')el.style.setProperty('--hw',v[2]*vw/100+'px');
+    if(v[4]){el.style.width=el.style.height=v[4]+'px'}else{if(v[2])el.style.width=v[2]+'%';if(v[3])el.style.height=v[3]+'%'}}
+}
+function buffs(host){
+  host.querySelectorAll('.buff').forEach(b=>b.remove());
+  const cols=['#e3dfd6','#cdc7bb','#dedad0','#c4beb1','#e8e5dd'];
+  for(let i=0;i<7;i++){const d=document.createElement('div');d.className='buff';
+    d.style.cssText=`left:${R(-5,92)}%;top:${R(-10,80)}%;width:${R(8,26)}%;height:${R(15,55)}%;background:${cols[i%5]};opacity:${R(.6,.95)};clip-path:polygon(${R(0,4)}% ${R(0,8)}%,${R(96,100)}% ${R(0,6)}%,${R(95,100)}% ${R(92,100)}%,${R(0,5)}% ${R(94,100)}%)`;
+    host.prepend(d)}
+}
+/* weathered red brick, drawn once per layout */
+const PAL=['#8a4a3c','#955444','#7c4134','#a0624f','#8b5a4c','#9c6a5b','#7a4a3f','#a35a47','#8f6457','#6f3d33'];
+let BR=[];
+function drawBricks(){
+  const cv=$('#bricks'),x=fit(cv,1.5),W=wall.offsetWidth,H=wall.offsetHeight;
+  x.fillStyle='#6a655d';x.fillRect(0,0,W,H);
+  for(let i=0;i<W*H/60;i++){x.globalAlpha=R(.08,.3);x.fillStyle=Math.random()<.5?'#2c2925':'#8b857c';x.fillRect(R(0,W),R(0,H),R(.6,2.2),R(.6,2.2))}
+  x.globalAlpha=1;BR=[];
+  const bh=Math.max(20,H/24),gap=Math.max(4,bh*.24);
+  for(let y=-R(0,bh),row=0;y<H;y+=bh+gap*R(.8,1.2),row++){
+    let x0=-(row%2?bh*1.4:0)-R(0,bh);
+    while(x0<W){
+      const L=bh*R(2.3,3.1),h=bh*R(.9,1.04),j=bh*.11,pts=[[x0+R(0,j),y+R(0,j)],[x0+L*.5,y+R(-j,j)*.6],[x0+L-R(0,j),y+R(0,j)],[x0+L+R(-j,j)*.5,y+h*.5],[x0+L-R(0,j),y+h-R(0,j)],[x0+L*.5,y+h+R(-j,j)*.6],[x0+R(0,j),y+h-R(0,j)],[x0+R(-j,j)*.5,y+h*.5]];
+      BR.push(pts);
+      x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();
+      x.fillStyle=PAL[Math.random()*PAL.length|0];x.fill();
+      x.save();x.clip();
+      x.fillStyle=`rgba(205,192,176,${R(0,.3)})`;x.fillRect(x0-4,y-4,L+8,h+8);
+      const g=x.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#ffffff22');g.addColorStop(.5,'#0000');g.addColorStop(1,'#00000038');x.fillStyle=g;x.fillRect(x0-4,y-4,L+8,h+8);
+      for(let k=0;k<L*h/22;k++){x.globalAlpha=R(.08,.28);x.fillStyle=Math.random()<.55?'#3b1c14':'#d9a08a';x.fillRect(x0+R(0,L),y+R(0,h),R(.6,2.6),R(.6,2.2))}
+      if(Math.random()<.45){const cx=x0+R(0,L),cy=y+R(0,h),r=R(h*.4,L*.5),wg=x.createRadialGradient(cx,cy,0,cx,cy,r);wg.addColorStop(0,`rgba(232,226,212,${R(.35,.7)})`);wg.addColorStop(1,'rgba(232,226,212,0)');x.globalAlpha=1;x.fillStyle=wg;x.fillRect(cx-r,cy-r,r*2,r*2)}
+      if(Math.random()<.22){x.globalAlpha=1;x.fillStyle='#5d5852';const cx=x0+(Math.random()<.5?R(0,L*.2):R(L*.8,L)),cy=y+(Math.random()<.5?0:h);x.beginPath();x.ellipse(cx,cy,R(4,bh*.5),R(3,bh*.3),R(0,3),0,6.283);x.fill()}
+      x.restore();x.globalAlpha=1;
+      x.strokeStyle='#00000030';x.lineWidth=1;x.stroke();
+      for(let m=0;m<3;m++)if(Math.random()<.5){x.fillStyle='#6a655d';x.globalAlpha=R(.6,1);x.beginPath();x.ellipse(x0+R(0,L),Math.random()<.5?y+R(-2,2):y+h+R(-2,2),R(3,bh*.35),R(2,bh*.16),0,0,6.283);x.fill();x.globalAlpha=1}
+      x0+=L+gap*R(.8,1.3);
+    }
+  }
+  for(let i=0;i<W/90;i++){const sx=R(0,W),sw=R(14,70),g=x.createLinearGradient(0,R(0,H*.3),0,H);g.addColorStop(0,'#0000');g.addColorStop(.5,'#1a0e0a22');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(sx,0,sw,H)}
+  const gb=x.createLinearGradient(0,H*.7,0,H);gb.addColorStop(0,'#0000');gb.addColorStop(1,'#120a0866');x.fillStyle=gb;x.fillRect(0,0,W,H);
+  /* painted-over patches: white roller behind the tag, black behind the date */
+  const t=rel(cv,$('#s-tag')),bd=rel(cv,$('#s-bday')),d=rel(cv,$('#s-date')),th=330*(t.w/620),top=t.y+t.h/2-th*.62;
+  patch(x,{x:t.x-U,y:top,w:t.w*1.02,h:bd.y+bd.h-top+U*1.5},'#e7e1d4',.93,bh);
+  patch(x,{x:d.x-U*2.5,y:d.y-U*2,w:d.w+U*5,h:d.h+U*3},'#141212',.94,bh);
+}
+function patch(x,r,col,a,bh){
+  const band=bh*1.6;x.save();x.beginPath();
+  for(let y=r.y;y<r.y+r.h;y+=band*.8){const l=r.x+R(-10,10),rr=r.x+r.w+R(-14,14);x.moveTo(l,y);x.lineTo(rr,y+R(-3,3));x.lineTo(rr+R(-6,6),y+band);x.lineTo(l+R(-6,6),y+band)}
+  x.fillStyle=col;x.globalAlpha=a;x.fill();x.clip();x.globalAlpha=1;
+  x.strokeStyle=col==='#141212'?'#0000007a':'#0000001c';x.lineWidth=Math.max(2,bh*.16);
+  BR.forEach(p=>{if(p[0][0]>r.x+r.w+20||p[2][0]<r.x-20||p[0][1]>r.y+r.h+20||p[4][1]<r.y-20)return;x.beginPath();p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.closePath();x.stroke()});
+  for(let i=0;i<r.w*r.h/40;i++){x.globalAlpha=R(.05,.18);x.fillStyle=Math.random()<.5?'#000':'#fff';x.fillRect(R(r.x,r.x+r.w),R(r.y,r.y+r.h),R(.6,2),R(.6,2))}
+  x.restore();
+}
+function ghosts(x,W,H){
+  for(let i=0;i<Math.round(W/240);i++){
+    const w=R(120,240),box={x:R(-40,W),y:R(0,H*.8),w,h:w*.53},col=['#e8e1d3','#1a1414','#e8e1d3','#3a1a14'][i%4];
+    tagPts(box,R(.1,.4)).forEach((s,k)=>{if(k%2||Math.random()<.5)hand(x,s.p,{r:w*.008,col,instant:1,jit:3,drip:.2,op:.35,flick:s.flick})});
+  }
+}
+const sec={
+ tag(I){
+  const x=ink1.getContext('2d'),b=rel(ink1,$('#s-tag')),k=b.w/620,sp=Math.max(1100,b.w*2.6);
+  const strokes=tagPts(b,.3);
+  // black tag, then red flicks riding the top of some strokes
+  strokes.forEach(s=>hand(x,s.p,{r:k*19*s.r,col:C.ink,jit:k*4,speed:sp,drip:.45,instant:I,flick:s.flick,flow:.75}));
+  strokes.forEach((s,i)=>{if(i%3===0){const q=s.p.slice(0,Math.max(2,Math.ceil(s.p.length*.55)));hand(x,q.map(([a,c])=>[a-k*7,c-k*7]),{r:k*4.2,col:C.red,jit:k*2,speed:sp*2,drip:.25,instant:I,flick:1})}});
+ },
+ bday(I){
+  const x=ink1.getContext('2d'),b=rel(ink1,$('#s-bday'));
+  const m=stencilMask([{text:'BIRTHDAY',x:4,y:b.h*.52,size:b.h*1.05,max:b.w*.98,font:'# "Saira Stencil One", Impact, sans-serif',rot:-.03}],b.w,b.h);
+  sweep(x,b,m,{r:b.h*.2,col:C.red,speed:Math.max(3000,b.w*8),instant:I,flow:.65,drip:.12});
+ },
+ hint(I){
+  const x=ink1.getContext('2d'),b=rel(ink1,$('#s-hint')),A=(u,v)=>[b.x+u*b.w,b.y+v*b.h],r=Math.max(2.5,b.h*.09);
+  hand(x,[A(.02,.6),A(.4,.5),A(.8,.52),A(.97,.5)],{r,col:C.ink,jit:2,speed:1600,instant:I,drip:.4});
+  hand(x,[A(.97,.5),A(.78,.15)],{r,col:C.ink,jit:1,speed:1400,instant:I,flick:1});
+  hand(x,[A(.97,.5),A(.78,.88)],{r,col:C.ink,jit:1,speed:1400,instant:I,flick:1});
+ },
+ date(I){
+  const x=ink1.getContext('2d'),b=rel(ink1,$('#s-date')),f='# "Saira Stencil One", Impact, sans-serif';
+  const m=stencilMask([
+   {text:INFO.day,x:b.w*.04,y:b.h*.12,size:b.h*.2,max:b.w*.4,font:f,rot:-.03},
+   {text:INFO.date,x:0,y:b.h*.5,size:b.h*.56,max:b.w*.98,font:f,rot:-.02},
+   {text:INFO.time,x:b.w*.03,y:b.h*.88,size:b.h*.2,max:b.w*.9,font:f,rot:.015}],b.w,b.h);
+  sweep(x,b,m,{r:b.h*.07,col:C.red,speed:Math.max(4000,b.w*12),instant:I,flow:.7,drip:.08});
+ },
+ come(I){
+  const x=ink1.getContext('2d'),c=rel(ink1,$('#come')),cx=c.x+c.w/2,cy=c.y+c.h/2,Rr=c.w*.42,zz=[],sp=Math.max(1400,c.w*6);
+  for(let k=0,rows=10;k<rows;k++){const yy=-Rr+(k+.5)*2*Rr/rows,hw=Math.sqrt(Math.max(0,Rr*Rr-yy*yy))*R(.86,1.02);zz.push(k%2?[cx+hw,cy+yy]:[cx-hw,cy+yy],k%2?[cx-hw,cy+yy+R(-3,3)]:[cx+hw,cy+yy+R(-3,3)])}
+  hand(x,zz,{r:Rr*.19,col:C.red,jit:Rr*.03,speed:sp*1.3,drip:.35,instant:I,flow:1});
+  const g=Rr*1.25,G=(u,v)=>[cx-g/2+u/100*g+(50-v)/100*g*.25,cy-g/2+v/100*g];
+  [[[14,22],[86,16]],[[30,30],[40,44]],[[72,28],[60,45]],[[4,56],[96,50]],[[52,2],[50,70],[46,104]],[[48,58],[30,78],[6,92]],[[54,58],[74,78],[100,90]]]
+   .forEach(s=>hand(x,s.map(([u,v])=>G(u,v)),{r:g*.06,col:C.ink,jit:g*.02,speed:sp,drip:.35,instant:I,flick:1,flow:.9}));
+  hand(x,[G(118,0),G(112,64)],{r:g*.065,col:C.ink,jit:2,speed:sp,instant:I,flick:1,drip:.5});
+  hand(x,[G(110,86),G(111,90)],{r:g*.07,col:C.ink,speed:sp,instant:I,drip:.5});
+  const ring=[];for(let t=0;t<=1.12;t+=.02){const an=-2.2+t*6.283,rr=Rr*(1.13+.05*Math.sin(t*9));ring.push([cx+Math.cos(an)*rr,cy+Math.sin(an)*rr*.94])}
+  hand(x,ring,{r:c.w*.016,col:C.ink,jit:1.5,speed:sp*1.6,drip:.3,instant:I});
+ },
+ arrow(I){
+  const x=ink1.getContext('2d'),b=rel(ink1,$('#s-arrow')),A=(u,v)=>[b.x+u*b.w,b.y+v*b.h],r=Math.max(3,b.w*.045);
+  hand(x,[A(.05,.1),A(.4,.08),A(.75,.35),A(.95,.85)],{r,col:C.white,jit:3,speed:1600,instant:I,drip:.5});
+  hand(x,[A(.95,.85),A(.62,.78)],{r,col:C.white,jit:2,speed:1400,instant:I,flick:1});
+  hand(x,[A(.95,.85),A(1.02,.52)],{r,col:C.white,jit:2,speed:1400,instant:I,flick:1});
+ }
+};
+const slotOf={tag:'#s-tag',bday:'#s-bday',hint:'#s-hint',date:'#s-date',come:'#come',arrow:'#s-arrow'};
+let io;
+function paint1(instant){
+  queue=queue.filter(j=>j.x!==ink1.getContext('2d'));drips.length=0;
+  layoutWall();clear(ink1);fit(ink1,1.5);fit(tag,1.5);drawBricks();painted=new Set();
+  ghosts(ink1.getContext('2d'),wall.offsetWidth,wall.offsetHeight);
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const k=e.target.dataset.sec;if(painted.has(k))return;painted.add(k);
+    if(k==='tag'){sec.tag(instant);sec.bday(instant)}else if(k==='date')sec.date(instant);else if(k==='arrow'){sec.arrow(instant);sec.come(instant)}}),{root:p1,rootMargin:'0px -12% 0px 0px'});
+  [['tag','#s-tag'],['date','#s-date'],['arrow','#s-arrow']].forEach(([k,s])=>{const el=$(s);el.dataset.sec=k;io.observe(el)});
+}
+
+/* wheel scrolls the wall sideways on desktop */
+
+/* spray it yourself */
+let col=C.ink,down=false,last=null,hold=0;
+const tx=()=>tag.getContext('2d');
+function sprayAt(px,py,amt){const r=Math.max(9,U*1.6);emit(tx(),px,py,r,amt||Math.round(r*r*.3),col)}
+function tp(e){const b=tag.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+tag.addEventListener('pointerdown',e=>{down=true;tag.setPointerCapture(e.pointerId);last=tp(e);sprayAt(...last);
+  clearInterval(hold);hold=setInterval(()=>{if(!down)return;sprayAt(...last);if(Math.random()<.06){drip(tx(),last[0]+R(-4,4),last[1]+5,R(1.4,3),col);kick()}},40)});
+tag.addEventListener('pointermove',e=>{if(!down)return;const p=tp(e),dx=p[0]-last[0],dy=p[1]-last[1],d=Math.hypot(dx,dy),n=Math.max(1,d/2|0);
+  for(let i=1;i<=n;i++)sprayAt(last[0]+dx*i/n,last[1]+dy*i/n,Math.round(14+40/Math.max(1,d/6)));last=p});
+const up=()=>{down=false;clearInterval(hold)};
+tag.addEventListener('pointerup',up);tag.addEventListener('pointercancel',up);
+function setSpray(on){wall.classList.toggle('spraying',on);$('#sp').setAttribute('aria-pressed',on)}
+$('#sp').addEventListener('click',()=>setSpray(!wall.classList.contains('spraying')));
+$$('.sw').forEach(b=>b.addEventListener('click',()=>{col=b.dataset.c;$$('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b));setSpray(true)}));
+$('#wipe').addEventListener('click',()=>clear(tag));
+
+/* black overspray between pages */
+const wc=$('#wipec');
+function wipe(mid){
+  if(reduce){mid();return}
+  const x=fit(wc),w=innerWidth,h=innerHeight;let i=0;wc.style.transition='none';wc.style.opacity=1;
+  (function f(){
+    for(let k=0;k<6;k++,i++){const cx=R(-40,w+40),cy=R(-40,h+40),r=R(70,170),g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+      g.addColorStop(0,'#0d0d0dff');g.addColorStop(.55,'#0d0d0dee');g.addColorStop(1,'#0d0d0d00');x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2);
+      if(Math.random()<.5)drip(x,cx+R(-r*.4,r*.4),cy+r*.3,R(3,8),C.ink,R(60,200))}
+    stepDrips();
+    if(i<60)requestAnimationFrame(f);
+    else{x.fillStyle=C.ink;x.fillRect(0,0,w,h);drips.length=0;mid();setTimeout(()=>{wc.style.transition='opacity .5s';wc.style.opacity=0;setTimeout(()=>clear(wc),520)},120)}
+  })();
+}
+
+/* ================= page 2: 360° street, turn or swipe ================= */
+const ink2=$('#ink2'),status=$('#status'),view=$('#view'),pano=$('#pano'),aim=$('#aim');
+let state='idle',sensorH=null,viewH=0,vel=0,dragging=false,pos=null,bearing=200,distM=null,realBearing=false,gotSensor=false,alignT=0,timer=0,raf=0,P=null;
+const dirs=['北','东北','东','东南','南','西南','西','西北'];
+const fmt=m=>m<1000?`${Math.round(m)} 米`:`${(m/1000).toFixed(1)} 公里`;
+const rad=d=>d*Math.PI/180;
+const wrap=d=>((d%360)+360)%360,diff=(a,b)=>((a-b)%360+540)%360-180;
+
+function title2(text,colr,instant){
+  const box=$('#s-t2'),x=ink2.getContext('2d'),t=rel(ink2,box);
+  queue=queue.filter((j,i)=>j.tag!=='t2'||(i===0&&(j.pts=[],1)));
+  x.clearRect(t.x-20,t.y-20,t.w+40,t.h+60);$('#t2-sr').textContent=text;
+  const m=stencilMask([{text,x:t.w/2,y:t.h*.52,size:t.h*.8,max:t.w*.95,font:'# "Zhi Mang Xing", "Long Cang", cursive',align:'center',rot:R(-.06,.02)}],t.w,t.h);
+  sweep(x,t,m,{r:t.h*.15,col:colr,speed:Math.max(2600,t.w*9),instant,flow:.6,tag:'t2',drip:.15});
+}
+/* paint the panorama once: skyline, compass letters, and the venue at its bearing */
+function buildPano(){
+  const vw=view.clientWidth,vh=view.clientHeight,PW=Math.round(vw*4.2);
+  const o=document.createElement('canvas'),d=Math.min(devicePixelRatio||1,1.5);o.width=PW*d;o.height=vh*d;const x=o.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const ground=vh*.78;
+  // skyline: rough rooftops, sprayed fast
+  let px=0,prev=ground;
+  while(px<PW){const w=R(34,96),top=ground-R(vh*.18,vh*.52),o={r:2.2,col:'#3a3835',instant:1,sync:1,jit:1,drip:.08,flow:.6};
+    hand(x,[[px,prev],[px,top]],o);hand(x,[[px,top],[px+w,top]],o);
+    if(Math.random()<.3){const cx=px+R(6,w-14);hand(x,[[cx,top],[cx,top-R(10,24)],[cx+8,top-R(10,24)],[cx+8,top]],o)}
+    if(Math.random()<.5)for(let wy=top+10;wy<ground-14;wy+=R(16,26))hand(x,[[px+6,wy],[px+w-6,wy]],{...o,r:1,col:'#8d877c',drip:0});
+    prev=top;px+=w}
+  hand(x,[[0,ground],[PW,ground]],{r:3.2,col:C.ink,instant:1,sync:1,jit:1,drip:.1});
+  for(let i=0;i<40;i++){const a=R(0,PW);hand(x,[[a,ground-R(4,14)],[a+R(-3,3),ground]],{r:1.2,col:'#55524d',instant:1,sync:1,drip:0})}
+  // compass letters stencilled every 90°, ticks every 15°
+  ['N','E','S','W'].forEach((L,i)=>{const cx=(i*90/360)*PW,b={x:cx-vh*.12,y:vh*.04,w:vh*.24,h:vh*.22};
+    const m=stencilMask([{text:L,x:b.w/2,y:b.h/2,size:b.h*.95,max:b.w,font:'# "Saira Stencil One", Impact, sans-serif',align:'center'}],b.w,b.h);sweep(x,b,m,{r:b.h*.16,col:C.ink,instant:1,sync:1,flow:.6});
+    if(i===0){const b2={x:PW-vh*.12,y:b.y,w:b.w,h:b.h};const m2=stencilMask([{text:L,x:b.w/2,y:b.h/2,size:b.h*.95,max:b.w,font:'# "Saira Stencil One", Impact, sans-serif',align:'center'}],b.w,b.h);sweep(x,b2,m2,{r:b.h*.16,col:C.ink,instant:1,sync:1,flow:.6})}});
+  for(let a=0;a<360;a+=15){const cx=a/360*PW;hand(x,[[cx,ground+6],[cx,ground+(a%45?14:24)]],{r:1.6,col:C.ink,instant:1,sync:1,drip:0})}
+  // the venue
+  const vx=bearing/360*PW,bw=vh*.32,bt=ground-vh*.5,blk=[];
+  for(let y=bt;y<ground;y+=7)blk.push([vx-bw/2,y],[vx+bw/2,y+R(-2,2)]);
+  hand(x,blk,{r:6,col:C.red,instant:1,sync:1,jit:1,drip:.25,flow:.9});
+  const mm=stencilMask([{text:'CCA',x:bw/2,y:vh*.12,size:vh*.16,max:bw*.9,font:'# "Saira Stencil One", Impact, sans-serif',align:'center'}],bw,vh*.24);
+  sweep(x,{x:vx-bw/2,y:bt+vh*.06,w:bw,h:vh*.24},mm,{r:vh*.03,col:C.ink,instant:1,sync:1,flow:.7});
+  hand(x,[[vx,bt-vh*.04],[vx+2,bt-vh*.2]],{r:2.5,col:C.ink,instant:1,sync:1});
+  hand(x,[[vx-14,bt-vh*.12],[vx,bt-vh*.04],[vx+14,bt-vh*.12]],{r:2.5,col:C.ink,instant:1,sync:1,flick:1});
+  stepDrips(true);
+  // copy the edges so it wraps seamlessly
+  const full=document.createElement('canvas');full.width=o.width+vw*2*d;full.height=o.height;const f=full.getContext('2d');
+  f.drawImage(o,vw*d,0);f.drawImage(o,o.width-vw*d,0,vw*d,o.height,0,0,vw*d,o.height);f.drawImage(o,0,0,vw*d,o.height,o.width+vw*d,0,vw*d,o.height);
+  P={c:full,PW,vw,vh,d};
+}
+function drawView(){
+  if(!P)return;const x=pano.getContext('2d');
+  const s=(wrap(viewH)/360)*P.PW;
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,pano.width,pano.height);
+  x.drawImage(P.c,(s+P.vw/2)*P.d,0,P.vw*P.d,P.vh*P.d,0,0,pano.width,pano.height);
+}
+function calc(){
+  if(!pos)return;
+  const p1=rad(pos.lat),p2=rad(TARGET.lat),dl=rad(TARGET.lon-pos.lon);
+  bearing=wrap(Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))*180/Math.PI);
+  const a=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;distM=6371e3*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  realBearing=true;buildPano();
+}
+function onOri(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
+  else if(e.alpha!=null&&(e.absolute||e.type==='deviceorientationabsolute'))h=wrap(360-e.alpha);
+  if(h==null)return;
+  sensorH=h;
+  if(!gotSensor){gotSensor=true;clearTimeout(timer);if(state==='wait'||state==='swipe'){state='gyro';title2('转身找',C.ink);$('#mode').textContent='转动手机 = 转身'}}
+}
+function noGyro(){if(state!=='wait')return;state='swipe';title2('没有陀螺仪',C.ink);$('#mode').textContent='那就左右滑屏幕转身'}
+function tick(){
+  raf=requestAnimationFrame(tick);
+  if(state==='gyro'&&sensorH!=null)viewH+=diff(sensorH,viewH)*.18;
+  else if(!dragging&&Math.abs(vel)>.01){viewH+=vel;vel*=.93}
+  viewH=wrap(viewH);drawView();
+  const dd=diff(bearing,viewH),hot=Math.abs(dd)<7;
+  aim.classList.toggle('hot',hot);
+  $('#hdg').textContent=`${Math.round(viewH)}° ${dirs[Math.round(viewH/45)%8]}`;
+  if(state==='found'||state==='direct')return;
+  if(state==='wait'){status.textContent='正在叫醒陀螺仪…可以先滑着试试';}
+  else{
+    const side=dd>0?'往右':'往左',how=state==='gyro'?'转':'滑';
+    const where=realBearing?`派对在你的<b>${dirs[Math.round(bearing/45)%8]}</b>边 · `:'';
+    status.innerHTML=hot?'<b>对准了，别动…</b>':`${where}${side}${how} ${Math.abs(Math.round(dd))}°，把红色的楼放进框里`;
+  }
+  if(hot&&!dragging&&Math.abs(vel)<.3){alignT+=1/60;if(alignT>.5)found()}else alignT=0;
+}
+/* swipe to turn */
+let lx=0,lt=0;
+view.addEventListener('pointerdown',e=>{if(state==='gyro')return;dragging=true;view.setPointerCapture(e.pointerId);lx=e.clientX;lt=performance.now();vel=0;if(state==='wait'){clearTimeout(timer);noGyro()}});
+view.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lx,now=performance.now();const dh=-dx/P.PW*360;viewH+=dh;vel=dh/Math.max(1,(now-lt)/16);lx=e.clientX;lt=now});
+const end=()=>{dragging=false};view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
+view.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){viewH-=10}if(e.key==='ArrowRight'){viewH+=10}});
+view.tabIndex=0;view.setAttribute('aria-label','街景，左右方向键转身');
+
+function showMap(){
+  const w=$('#mapwrap');w.hidden=false;drawMap();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('up')));
+  setTimeout(()=>{w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});growInk2()},500);
+}
+function growInk2(){const keep=document.createElement('canvas');keep.width=ink2.width;keep.height=ink2.height;keep.getContext('2d').drawImage(ink2,0,0);fit(ink2);const x=ink2.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(keep,0,0);x.restore()}
+function found(){
+  state='found';navigator.vibrate&&navigator.vibrate([60,40,120]);
+  title2('找到了!',C.red);status.innerHTML='<b>就是那栋红色的</b>';$('#mode').hidden=true;$('#skip').hidden=true;
+  $('#dist').textContent=distM?(distM<150?'你已经到了，直接进来':`离你 ${fmt(distM)} · 走路大约 ${Math.max(1,Math.round(distM/80))} 分钟`):'Peckham Road 南边，South London Gallery 隔壁';
+  showMap();
+}
+$('#skip').addEventListener('click',()=>{clearTimeout(timer);state='direct';title2('在这里',C.ink);status.hidden=true;$('#mode').hidden=true;$('#skip').hidden=true;$('#dist').textContent=distM?`离你 ${fmt(distM)}`:'Peckham Road 南边，South London Gallery 隔壁';showMap()});
+
+/* the map, sprayed */
+let mapSpin=0;
+function drawMap(){
+  const cv=$('#map'),x=fit(cv),S=cv.getBoundingClientRect().width,k=S/400;
+  x.fillStyle='#c9c3b6';x.beginPath();x.arc(S/2,S/2,S/2,0,6.283);x.fill();
+  const P2=pts=>pts.map(([a,b])=>[a*k,b*k]);
+  const gr=[];for(let t=0;t<3;t+=.12)gr.push([(98+Math.cos(t*6)*20*t/3)*k,(180+Math.sin(t*6)*14*t/3)*k]);
+  hand(x,gr,{r:12*k,col:'#4a4743',speed:3000,drip:0,flow:.6});
+  [[[200,205],[215,400]],[[330,197],[400,110]],[[150,0],[160,207]],[[255,200],[262,0]]].forEach(p=>hand(x,P2(p),{r:3*k,col:'#7a756c',jit:2*k,speed:3500,drip:.1}));
+  [[[60,215],[200,205]],[[200,205],[400,192]],[[60,215],[45,400]],[[60,215],[85,0]],[[60,215],[0,150]]].forEach(p=>hand(x,P2(p),{r:7*k,col:C.ink,jit:3*k,speed:3500,drip:.25}));
+  const ring=[];for(let t=0;t<=1.05;t+=.01){const an=t*6.283;ring.push([(285+Math.cos(an)*32)*k,(228+Math.sin(an)*26)*k])}
+  hand(x,ring,{r:3*k,col:C.red,jit:2*k,speed:3000,drip:.3,done(){
+    const lab=(t,px,py,a,s)=>{x.save();x.translate(px*k,py*k);x.rotate(a);x.font=`700 ${s*k}px "Space Mono", monospace`;x.fillStyle='#2b2926';x.textAlign='center';x.fillText(t,0,0);x.restore()};
+    lab('CAMBERWELL CHURCH ST',128,196,-.07,8);lab('PECKHAM RD',345,181,-.06,10);lab('DENMARK HILL',30,330,1.49,8);lab('CAMBERWELL RD',90,80,-1.45,8);
+    lab('THE GREEN',100,160,0,8);lab('N',200,26,0,16);
+  }});
+  (function sp(){if($('#p2').hidden)return;const h=state==='gyro'&&sensorH!=null?sensorH:(mapSpin+=reduce?0:.12);$('#spin').style.transform=`rotateZ(${-h}deg)`;$('#pin').style.setProperty('--face',h+'deg');requestAnimationFrame(sp)})();
+}
+
+/* go */
+function start(){
+  state='wait';gotSensor=false;sensorH=null;alignT=0;vel=0;pos=null;distM=null;realBearing=false;
+  bearing=R(100,260);viewH=wrap(bearing+R(100,160));
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}
+  addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);
+  timer=setTimeout(noGyro,2500);
+  try{navigator.geolocation?.getCurrentPosition(p=>{pos={lat:p.coords.latitude,lon:p.coords.longitude};if(state!=='found'&&state!=='direct')calc()},()=>{},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}catch(e){}
+}
+$('#come').addEventListener('click',()=>{
+  start();
+  wipe(()=>{
+    $('#p1').hidden=true;$('#tools').hidden=true;$('#p2').hidden=false;$('#p2').scrollTop=0;
+    buffs($('#p2in'));
+    status.hidden=false;$('#mode').hidden=false;$('#skip').hidden=false;$('#mapwrap').hidden=true;$('#mapwrap').classList.remove('up');
+    $('#mode').textContent='左右滑动屏幕 = 转身';
+    requestAnimationFrame(()=>{clear(ink2);fit(ink2);fit(pano,1.5);buildPano();title2('转身找',C.ink);if(!raf)raf=requestAnimationFrame(tick)});
+  });
+});
+$('#back').addEventListener('click',()=>{
+  state='idle';clearTimeout(timer);cancelAnimationFrame(raf);raf=0;
+  removeEventListener('deviceorientationabsolute',onOri);removeEventListener('deviceorientation',onOri);
+  wipe(()=>{$('#p2').hidden=true;$('#p1').hidden=false;$('#tools').hidden=false;requestAnimationFrame(()=>paint1(true))});
+});
+
+/* boot */
+let booted=0,rz=0,lastW=0,lastH=innerHeight;
+layoutWall();
+Promise.race([Promise.all(['40px "Saira Stencil One"','40px "Zhi Mang Xing"','40px "Long Cang"','700 13px "Space Mono"'].map(f=>document.fonts.load(f,'SAT 12转身找到了没有陀螺仪在这里天艺点了别反悔'))),new Promise(r=>setTimeout(r,3000))])
+ .then(()=>{lastW=innerWidth;paint1(false);booted=1});
+addEventListener('resize',()=>{if(!booted||(Math.abs(innerWidth-lastW)<40&&Math.abs(innerHeight-lastH)<120))return;lastH=innerHeight;clearTimeout(rz);rz=setTimeout(()=>{lastW=innerWidth;if(!$('#p1').hidden)paint1(true)},250)});
+}
+</script>
+</body>
+</html>
